@@ -2,6 +2,10 @@
 
 La versión se ve debajo del botón de tema y en Ajustes, «Acerca de».
 
+## 1.3.8
+- Publicar en otras redes: en «Para publicar», botones de TikTok, Instagram, Facebook y X. Copian el texto ajustado a cada red (X en 280 caracteres) y abren su página de subida.
+- Las actualizaciones ahora salen de esta copia (carlom19/ClipeoRD).
+
 ## 1.3.7
 - Si YouTube llega a su límite del día, las subidas quedan en pausa y siguen solas.
 - Reintentar un clip de un lote sigue con todo lo que falta, en el orden del video.

@@ -392,6 +392,28 @@ async function editor(pid, cid) {
   $("#e-tags").value = (clip.hashtags || []).join(" "); $("#e-tags").oninput = () => save({ hashtags: $("#e-tags").value.split(/\s+/).filter(Boolean) });
   $("#e-reason").innerHTML = clip.reason ? `${potBars(clip.score)} <b>${clip.score}</b> de 100, ${esc((clip.category || "").toLowerCase())}. ${esc(clip.reason)}` : ""; $("#reasonbox").hidden = !clip.reason;
   $("#copypub").onclick = guard(async () => { await navigator.clipboard.writeText(`${clip.title}\n\n${$("#e-desc").value}\n\n${$("#e-tags").value}`); toast("Copiado: titular, descripción y hashtags"); });
+  // ---------- otras redes: texto a la medida de cada una y la página donde se sube
+  const REDES = {
+    tiktok:    { name: "TikTok",    url: "https://www.tiktok.com/upload",           max: 2200, tags: 5 },
+    instagram: { name: "Instagram", url: "https://www.instagram.com/",              max: 2200, tags: 15, nota: "En Instagram pulsa el + y elige Reel." },
+    facebook:  { name: "Facebook",  url: "https://business.facebook.com/latest/composer", max: 5000, tags: 5, nota: "Se abre Meta Business Suite; elige Reel." },
+    x:         { name: "X",         url: "https://x.com/compose/post",              max: 280,  tags: 2 },
+  };
+  function textoRed(k, c) {
+    const r = REDES[k], t = (c.title || "").trim(), d = ($("#e-desc").value || "").trim();
+    const tags = ($("#e-tags").value || "").split(/\s+/).filter(Boolean).map(h => h.startsWith("#") ? h : "#" + h).slice(0, r.tags).join(" ");
+    let txt = k === "x" ? [t, tags].filter(Boolean).join(" ") : [t, d, tags].filter(Boolean).join("\n\n");
+    if (txt.length > r.max) txt = txt.slice(0, r.max - 1).trimEnd() + "…";
+    return txt;
+  }
+  $$("#eredes [data-red]").forEach(b => b.onclick = guard(async () => {
+    const k = b.dataset.red, r = REDES[k];
+    await flushSave(); const c = await api(`/api/projects/${pid}/clips/${cid}`);
+    try { await navigator.clipboard.writeText(textoRed(k, c)); } catch (e) { toast("No se pudo copiar el texto", true); }
+    window.open(r.url, "_blank", "noopener");
+    $("#eredes-info").textContent = `Texto copiado para ${r.name}: pégalo en la descripción.${r.nota ? " " + r.nota : ""}${(c.exports || []).length ? "" : " Este clip aún no está exportado: expórtalo primero."}`;
+    toast(`Texto copiado para ${r.name}`);
+  }));
   const doExport = async (q) => { await flushSave(); await exportClip(pid, cid, q); goTab("t-salida"); toast("En la cola de exportación"); pollJobs(); };
   $$(".quals button").forEach(b => b.onclick = guard(() => doExport(b.dataset.q)));
   $("#eexport").onclick = (e) => menu(e.currentTarget, [{ head: "Exportar este clip" }, ...QUALS.map(([k, h]) => ({ label: k === "mp3" ? "MP3" : k, hint: h, icon: "out", run: () => doExport(k) }))]);

@@ -7,8 +7,8 @@ import threading
 from pathlib import Path
 
 APP_NAME = "YoClipeo"  # nombre visible: la interfaz y el servidor lo toman de aquí
-VERSION = "1.3.7"       # súbela en cada actualización y anótala en CAMBIOS.md: es lo que hace aparecer el botón «Actualizar»
-REPO, BRANCH = "luisolisd/yoclipeo", "main"     # de dónde salen las versiones nuevas
+VERSION = "1.3.8"       # súbela en cada actualización y anótala en CAMBIOS.md: es lo que hace aparecer el botón «Actualizar»
+REPO, BRANCH = "carlom19/ClipeoRD", "main"     # de dónde salen las versiones nuevas
 AUTHOR = "Desarrollado por luisolisd"
 NOTICE = "Gratis. Prohibida su venta."
 DONATE_URL = "https://ko-fi.com/luisolisd"   # página para invitar un café (https://…); vacío = no aparece en ningún lado
